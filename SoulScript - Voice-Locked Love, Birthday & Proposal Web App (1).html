@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SoulScript — Voice-Locked Love, Birthday & Proposal Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-start: #2b0918;
+            --bg-mid: #4c1129;
+            --bg-end: #17040d;
+        }
+
+        body.theme-love {
+            --bg-start: #2e0818;
+            --bg-mid: #58122d;
+            --bg-end: #19030c;
+        }
+
+        body.theme-birthday {
+            --bg-start: #0c1236;
+            --bg-mid: #1e1b4b;
+            --bg-end: #070a21;
+        }
+
+        body.theme-proposal {
+            --bg-start: #260711;
+            --bg-mid: #4a0e22;
+            --bg-end: #120207;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, var(--bg-mid), var(--bg-start) 55%, var(--bg-end) 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.6s ease;
+        }
+
+        .font-serif-luxury {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-handwriting {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Floating Ambient Particles */
+        #ambient-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .ambient-particle {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0.7;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        /* 3D Envelope & Wax Seal */
+        .envelope-wrapper {
+            perspective: 1100px;
+        }
+
+        .envelope-card {
+            position: relative;
+            width: 300px;
+            height: 205px;
+            margin: 0 auto;
+            border-radius: 22px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+            overflow: hidden;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 112px;
+            clip-path: polygon(0 0, 50% 88%, 100% 0);
+            transform-origin: top center;
+            transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 2;
+        }
+
+        .envelope-opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-opened {
+            transform: scale(1.06) translateY(-10px);
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 58px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 72px;
+            height: 72px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #fb7185, #be123c 65%, #881337 100%);
+            border: 3px solid rgba(253, 224, 71, 0.65);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            z-index: 4;
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.4s ease;
+        }
+
+        .wax-seal:hover {
+            transform: translateX(-50%) scale(1.08);
+        }
+
+        .envelope-opened .wax-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.3);
+            pointer-events: none;
+        }
+
+        /* Mic Pulse */
+        .pulse-mic {
+            animation: micRipple 1.3s infinite;
+        }
+
+        @keyframes micRipple {
+            0% {
+                box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.75);
+            }
+            70% {
+                box-shadow: 0 0 0 22px rgba(251, 113, 133, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(251, 113, 133, 0);
+            }
+        }
+
+        /* Polaroid Frame */
+        .polaroid {
+            background: #fffdf9;
+            color: #1f2937;
+            padding: 10px 10px 24px 10px;
+            border-radius: 14px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+            transition: transform 0.35s ease;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.04) rotate(0deg) !important;
+        }
+
+        .heartbeat {
+            animation: heartBeat 1.35s infinite ease-in-out;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.22); }
+            45% { transform: scale(0.95); }
+            65% { transform: scale(1.18); }
+        }
+
+        /* Letter Paper Texture */
+        .letter-paper {
+            background: linear-gradient(180deg, #fffdf9 0%, #fff7ed 100%);
+            color: #27151c;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .fade-slide-in {
+            animation: fadeSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Celebration Burst Particle */
+        .burst-item {
+            position: fixed;
+            pointer-events: none;
+            z-index: 90;
+            font-size: 26px;
+            animation: burstFly 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.5);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--dx), var(--dy)) scale(1.45) rotate(var(--rot));
+            }
+        }
+    </style>
+</head>
+<body class="theme-love selection:bg-rose-500 selection:text-white">
+
+    <!-- Floating Ambient Particles -->
+    <div id="ambient-layer"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-20 max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2">
+        <div id="brand-logo" class="flex items-center gap-2.5 cursor-pointer select-none">
+            <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-400 flex items-center justify-center text-lg shadow-lg">
+                💌
+            </div>
+            <div>
+                <h1 class="font-serif-luxury text-lg font-bold tracking-wide text-white leading-tight">SoulScript</h1>
+                <p class="text-[10px] uppercase tracking-widest text-rose-200/75">Voice-Locked Memories</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button type="button" id="btn-toggle-music" class="px-3 py-1.5 rounded-full glass border border-white/20 text-xs font-medium text-white hover:bg-white/15 transition">
+                ▶️ Play Melody
+            </button>
+            <button type="button" id="btn-toggle-mute" class="px-3 py-1.5 rounded-full glass border border-white/20 text-xs font-medium text-white hover:bg-white/15 transition">
+                🔊 Sound
+            </button>
+            <button type="button" id="btn-back-creator" class="hidden px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold text-white transition">
+                ← Edit Letter
+            </button>
+        </div>
+    </header>
+
+    <!-- Toast Message Banner -->
+    <div id="toast-banner" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-slate-950/90 border border-amber-300/40 text-xs font-medium text-white shadow-2xl flex items-center gap-2">
+        <span id="toast-icon">✨</span>
+        <span id="toast-msg">Notification</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 1. CREATOR STUDIO VIEW (ONLY VISIBLE TO SENDER)                     -->
+    <!-- =================================================================== -->
+    <main id="view-creator" class="relative z-10 max-w-3xl mx-auto px-4 py-4 pb-16 space-y-6">
+
+        <!-- Hero Banner -->
+        <div class="glass rounded-3xl p-6 border border-white/15 text-center space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/30 text-[11px] font-semibold uppercase tracking-wider text-rose-200">
+                100% Free • No API Key • Link & QR Code
+            </span>
+            <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-white">
+                Create a Voice-Sealed Surprise
+            </h2>
+            <p class="text-xs sm:text-sm text-white/75 max-w-xl mx-auto">
+                Choose Love, Birthday, or Proposal. Set your name so the letter only unlocks when they speak your magic words out loud!
+            </p>
+        </div>
+
+        <!-- Step 1: Occasion Theme Selector -->
+        <section class="glass rounded-3xl p-5 sm:p-6 border border-white/15 space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">1. Choose Occasion Theme</h3>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                <button type="button" data-theme="love" class="theme-card rounded-2xl p-3.5 border-2 border-rose-400 bg-white/20 text-center transition hover:scale-[1.02]">
+                    <div class="text-2xl sm:text-3xl mb-1">❤️</div>
+                    <div class="font-semibold text-xs sm:text-sm">Love Letter</div>
+                    <div class="text-[10px] text-white/70 hidden sm:block">Crimson & Hearts</div>
+                </button>
+                <button type="button" data-theme="birthday" class="theme-card rounded-2xl p-3.5 border border-white/15 bg-white/5 text-center transition hover:scale-[1.02]">
+                    <div class="text-2xl sm:text-3xl mb-1">🎂</div>
+                    <div class="font-semibold text-xs sm:text-sm">Birthday Wish</div>
+                    <div class="text-[10px] text-white/70 hidden sm:block">Strict Date + Voice</div>
+                </button>
+                <button type="button" data-theme="proposal" class="theme-card rounded-2xl p-3.5 border border-white/15 bg-white/5 text-center transition hover:scale-[1.02]">
+                    <div class="text-2xl sm:text-3xl mb-1">💍</div>
+                    <div class="font-semibold text-xs sm:text-sm">Proposal</div>
+                    <div class="text-[10px] text-white/70 hidden sm:block">Runaway 'No' Button</div>
+                </button>
+            </div>
+
+            <!-- Strict Birthday Date Picker (Shown only for Birthday) -->
+            <div id="box-birthday-date" class="hidden pt-3 border-t border-white/15 space-y-2">
+                <label class="block text-xs font-semibold text-amber-300">
+                    📅 Exact Birthday Date (Strictly Locked Until This Date!)
+                </label>
+                <input type="date" id="input-bday-date" class="w-full px-4 py-2.5 rounded-2xl bg-black/40 border border-amber-300/40 text-white text-sm focus:outline-none focus:border-amber-300">
+                <p class="text-[11px] text-amber-100/80">
+                    Before this date, they will only see a live countdown timer—nobody can skip or open it early!
+                </p>
+            </div>
+        </section>
+
+        <!-- Step 2: Names & Voice Lock Control -->
+        <section class="glass rounded-3xl p-5 sm:p-6 border border-white/15 space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">2. Names & Voice Lock Magic Phrase</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs text-white/80 mb-1">Your Name (Sender) *</label>
+                    <input type="text" id="input-sender" value="Arif" placeholder="e.g., Arif" class="w-full px-4 py-2.5 rounded-2xl bg-black/35 border border-white/20 text-white text-sm focus:outline-none focus:border-rose-400">
+                </div>
+                <div>
+                    <label class="block text-xs text-white/80 mb-1">Their Name (Receiver) *</label>
+                    <input type="text" id="input-receiver" value="My Love" placeholder="e.g., Zoya" class="w-full px-4 py-2.5 rounded-2xl bg-black/35 border border-white/20 text-white text-sm focus:outline-none focus:border-rose-400">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs text-white/80 mb-1">Together Since (Optional Counter)</label>
+                    <input type="date" id="input-since-date" class="w-full px-4 py-2.5 rounded-2xl bg-black/35 border border-white/20 text-white text-sm focus:outline-none focus:border-rose-400">
+                </div>
+                <div>
+                    <label class="block text-xs text-white/80 mb-1">Voice Lock Mode (Sender Control)</label>
+                    <select id="select-voice-mode" class="w-full px-4 py-2.5 rounded-2xl bg-slate-900 border border-white/20 text-white text-sm focus:outline-none focus:border-rose-400">
+                        <option value="auto">Auto Magic Phrase (Recommended)</option>
+                        <option value="custom">Custom Secret Phrase</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="box-custom-phrase" class="hidden">
+                <label class="block text-xs text-amber-200 mb-1">Write Exact Phrase They Must Speak</label>
+                <input type="text" id="input-custom-phrase" placeholder="e.g., You are my forever Arif" class="w-full px-4 py-2.5 rounded-2xl bg-black/40 border border-amber-300/40 text-white text-sm focus:outline-none">
+            </div>
+
+            <div class="rounded-2xl bg-black/40 border border-rose-400/30 p-3.5 flex items-center justify-between gap-3">
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-rose-300 font-semibold">🎙️ Active Voice Lock Trigger</p>
+                    <p class="text-sm font-medium text-white mt-0.5">
+                        Receiver must say: <span id="preview-magic-phrase" class="font-bold text-amber-300">"I love you Arif"</span>
+                    </p>
+                </div>
+                <span class="text-2xl">🔐</span>
+            </div>
+        </section>
+
+        <!-- Step 3: Top Couple Portraits + Extra 4-Photo Gallery -->
+        <section class="glass rounded-3xl p-5 sm:p-6 border border-white/15 space-y-5">
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">3. Top Couple Portraits & Extra Memories</h3>
+                <p class="text-[11px] text-white/70 mt-0.5">Main portraits appear side-by-side at the very top of the letter; extra photos appear in a gallery at the bottom.</p>
+            </div>
+
+            <!-- Main 2 Portraits -->
+            <div class="grid grid-cols-2 gap-3 sm:gap-5">
+                <div class="rounded-2xl bg-black/35 border border-white/15 p-3 text-center space-y-2">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl overflow-hidden bg-white/10 border border-white/20 flex items-center justify-center">
+                        <img id="preview-pic-sender" src="" alt="Sender" class="hidden w-full h-full object-cover">
+                        <span id="placeholder-pic-sender" class="text-3xl">🧑🏻</span>
+                    </div>
+                    <p class="text-xs font-semibold text-white">Your Photo</p>
+                    <label class="inline-block px-3 py-1.5 rounded-xl bg-rose-500/80 hover:bg-rose-500 text-[11px] font-semibold cursor-pointer transition">
+                        Upload Photo
+                        <input type="file" id="file-pic-sender" accept="image/*" class="hidden">
+                    </label>
+                </div>
+
+                <div class="rounded-2xl bg-black/35 border border-white/15 p-3 text-center space-y-2">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-2xl overflow-hidden bg-white/10 border border-white/20 flex items-center justify-center">
+                        <img id="preview-pic-receiver" src="" alt="Receiver" class="hidden w-full h-full object-cover">
+                        <span id="placeholder-pic-receiver" class="text-3xl">👩🏻</span>
+                    </div>
+                    <p class="text-xs font-semibold text-white">Their Photo</p>
+                    <label class="inline-block px-3 py-1.5 rounded-xl bg-rose-500/80 hover:bg-rose-500 text-[11px] font-semibold cursor-pointer transition">
+                        Upload Photo
+                        <input type="file" id="file-pic-receiver" accept="image/*" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Extra 4 Gallery Photos -->
+            <div class="pt-3 border-t border-white/15 space-y-3">
+                <p class="text-xs font-semibold text-rose-200">📸 Extra Bottom Memory Gallery (Up to 4 Photos + Captions)</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="extra-gallery-inputs">
+                    <div class="rounded-2xl bg-black/30 border border-white/15 p-2 space-y-1.5 text-center">
+                        <div class="h-20 rounded-xl overflow-hidden bg-white/5 flex items-center justify-center">
+                            <img id="extra-prev-0" src="" alt="Memory 1" class="hidden w-full h-full object-cover">
+                            <span id="extra-ph-0" class="text-xl opacity-60">🖼️</span>
+                        </div>
+                        <label class="block py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-medium cursor-pointer">
+                            + Photo 1
+                            <input type="file" data-slot="0" accept="image/*" class="extra-file-input hidden">
+                        </label>
+                        <input type="text" id="extra-cap-0" placeholder="Caption..." class="w-full px-2 py-1 rounded-lg bg-black/40 border border-white/15 text-[10px] text-white focus:outline-none">
+                    </div>
+                    <div class="rounded-2xl bg-black/30 border border-white/15 p-2 space-y-1.5 text-center">
+                        <div class="h-20 rounded-xl overflow-hidden bg-white/5 flex items-center justify-center">
+                            <img id="extra-prev-1" src="" alt="Memory 2" class="hidden w-full h-full object-cover">
+                            <span id="extra-ph-1" class="text-xl opacity-60">🖼️</span>
+                        </div>
+                        <label class="block py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-medium cursor-pointer">
+                            + Photo 2
+                            <input type="file" data-slot="1" accept="image/*" class="extra-file-input hidden">
+                        </label>
+                        <input type="text" id="extra-cap-1" placeholder="Caption..." class="w-full px-2 py-1 rounded-lg bg-black/40 border border-white/15 text-[10px] text-white focus:outline-none">
+                    </div>
+                    <div class="rounded-2xl bg-black/30 border border-white/15 p-2 space-y-1.5 text-center">
+                        <div class="h-20 rounded-xl overflow-hidden bg-white/5 flex items-center justify-center">
+                            <img id="extra-prev-2" src="" alt="Memory 3" class="hidden w-full h-full object-cover">
+                            <span id="extra-ph-2" class="text-xl opacity-60">🖼️</span>
+                        </div>
+                        <label class="block py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-medium cursor-pointer">
+                            + Photo 3
+                            <input type="file" data-slot="2" accept="image/*" class="extra-file-input hidden">
+                        </label>
+                        <input type="text" id="extra-cap-2" placeholder="Caption..." class="w-full px-2 py-1 rounded-lg bg-black/40 border border-white/15 text-[10px] text-white focus:outline-none">
+                    </div>
+                    <div class="rounded-2xl bg-black/30 border border-white/15 p-2 space-y-1.5 text-center">
+                        <div class="h-20 rounded-xl overflow-hidden bg-white/5 flex items-center justify-center">
+                            <img id="extra-prev-3" src="" alt="Memory 4" class="hidden w-full h-full object-cover">
+                            <span id="extra-ph-3" class="text-xl opacity-60">🖼️</span>
+                        </div>
+                        <label class="block py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-medium cursor-pointer">
+                            + Photo 4
+                            <input type="file" data-slot="3" accept="image/*" class="extra-file-input hidden">
+                        </label>
+                        <input type="text" id="extra-cap-3" placeholder="Caption..." class="w-full px-2 py-1 rounded-lg bg-black/40 border border-white/15 text-[10px] text-white focus:outline-none">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4: Letter Content, 3 Reasons & Secret P.S. -->
+        <section class="glass rounded-3xl p-5 sm:p-6 border border-white/15 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">4. Write Your Heartfelt Letter</h3>
+                <button type="button" id="btn-fill-template" class="px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-[11px] font-semibold text-amber-200 transition">
+                    ✨ Auto-Fill Romantic Sample
+                </button>
+            </div>
+
+            <div>
+                <label class="block text-xs text-white/80 mb-1">Letter Headline</label>
+                <input type="text" id="input-title" value="Every Heartbeat Whispers Your Name" class="w-full px-4 py-2.5 rounded-2xl bg-black/35 border border-white/20 text-white text-sm focus:outline-none focus:border-rose-400">
+            </div>
+
+            <div>
+                <label class="block text-xs text-white/80 mb-1">Your Letter Message *</label>
+                <textarea id="input-body" rows="5" class="w-full px-4 py-3 rounded-2xl bg-black/35 border border-white/20 text-white text-sm leading-relaxed focus:outline-none focus:border-rose-400">From the moment you walked into my life, every ordinary day turned into my favorite memory. You are my peace, my biggest smile, and the best part of my world. No matter where life takes us, my heart will always choose you first.</textarea>
+            </div>
+
+            <!-- Custom Proposal Question (Only shown for Proposal theme) -->
+            <div id="box-proposal-question" class="hidden pt-2 border-t border-white/15">
+                <label class="block text-xs font-semibold text-amber-300 mb-1">💍 Proposal Question (Displayed at Finale)</label>
+                <input type="text" id="input-proposal-q" value="Will you be mine forever & walk every chapter of life with me?" class="w-full px-4 py-2.5 rounded-2xl bg-black/40 border border-amber-300/40 text-white text-sm focus:outline-none">
+            </div>
+
+            <!-- 3 Things I Adore About You -->
+            <div class="pt-2 border-t border-white/15 space-y-2">
+                <label class="block text-xs font-semibold text-rose-200">💖 3 Little Things I Adore About You</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <input type="text" id="input-adore-1" value="The way your eyes light up when you smile" class="px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-white focus:outline-none">
+                    <input type="text" id="input-adore-2" value="How safe and peaceful I feel with you" class="px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-white focus:outline-none">
+                    <input type="text" id="input-adore-3" value="Your pure heart that makes everything better" class="px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-white focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Secret P.S. Note -->
+            <div class="pt-2 border-t border-white/15">
+                <label class="block text-xs font-semibold text-amber-200 mb-1">🤫 Secret "P.S." Hidden Note (Receiver taps to reveal)</label>
+                <input type="text" id="input-ps-note" value="P.S. Look at me right now—I'm smiling just thinking about you! ❤️" class="w-full px-4 py-2.5 rounded-2xl bg-black/35 border border-white/20 text-white text-xs focus:outline-none">
+            </div>
+        </section>
+
+        <!-- Step 5: Generate Link & QR Code -->
+        <section class="glass rounded-3xl p-5 sm:p-6 border border-amber-300/30 space-y-4">
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" id="btn-generate-share" class="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-600 to-amber-500 hover:brightness-110 text-white font-bold text-sm shadow-xl transition transform active:scale-95">
+                    🔗 Generate Magic Link & QR Code
+                </button>
+                <button type="button" id="btn-preview-sender" class="py-3.5 px-5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm transition">
+                    👁️ Test My Letter
+                </button>
+            </div>
+
+            <!-- Generated Link + QR Output Panel -->
+            <div id="share-result-panel" class="hidden pt-4 border-t border-white/15 space-y-4 fade-slide-in">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                    <div class="bg-white p-3 rounded-2xl mx-auto text-center shadow-lg">
+                        <canvas id="qr-canvas" width="180" height="180" class="mx-auto block"></canvas>
+                        <button type="button" id="btn-download-qr" class="mt-2 w-full py-1.5 px-2 rounded-xl bg-slate-900 text-white text-[11px] font-semibold hover:bg-slate-800 transition">
+                            ⬇️ Download QR
+                        </button>
+                    </div>
+
+                    <div class="sm:col-span-2 space-y-3">
+                        <div>
+                            <p class="text-xs font-bold text-amber-300">✨ Your Private Voice-Locked Link is Ready!</p>
+                            <p class="text-[11px] text-white/75 mt-0.5">
+                                Send this link or QR code to <span id="summary-rec-name" class="font-semibold text-white">them</span>. When they open it, creator tools stay hidden and they must speak <span id="summary-phrase" class="font-semibold text-amber-300">"I love you Arif"</span>!
+                            </p>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <input type="text" id="output-share-url" readonly class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/20 text-[11px] text-rose-100 focus:outline-none">
+                            <button type="button" id="btn-copy-link" class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shrink-0 transition">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 2. RECEIVER EXPERIENCE VIEW (STRICT DATE + VOICE LOCKED)            -->
+    <!-- =================================================================== -->
+    <main id="view-receiver" class="hidden relative z-10 max-w-2xl mx-auto px-4 py-6 pb-20">
+
+        <!-- STAGE A: SEALED ENVELOPE / BIRTHDAY COUNTDOWN / VOICE LOCK -->
+        <section id="stage-locked" class="text-center space-y-6 py-4">
+            <div class="space-y-2">
+                <span id="rec-lock-badge" class="inline-block px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold text-amber-200">
+                    🔒 Voice-Sealed Delivery
+                </span>
+                <h2 class="font-serif-luxury text-2xl sm:text-4xl font-bold text-white">
+                    For <span id="rec-name-title" class="text-amber-300">My Love</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-white/75">
+                    A private keepsake sealed with love by <span id="rec-sender-title" class="font-semibold text-white">Arif</span>
+                </p>
+            </div>
+
+            <!-- 3D Wax Seal Envelope -->
+            <div class="envelope-wrapper py-2">
+                <div id="envelope-box" class="envelope-card bg-gradient-to-br from-rose-700 via-rose-800 to-rose-950 border border-rose-300/30 flex flex-col items-center justify-end pb-5">
+                    <div id="envelope-flap" class="envelope-flap bg-gradient-to-b from-rose-600 to-rose-800"></div>
+                    <button type="button" id="wax-seal-trigger" title="Tap to Speak & Unlock" class="wax-seal">
+                        💌
+                    </button>
+                    <div class="relative z-10 text-center px-4">
+                        <p class="font-handwriting text-2xl text-amber-200" id="env-name-label">My Love</p>
+                        <p class="text-[10px] uppercase tracking-widest text-white/70 mt-0.5" id="env-seal-sub">Tap wax seal & speak magic words</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STRICT BIRTHDAY COUNTDOWN PANEL (NO SKIP BUTTONS) -->
+            <div id="panel-bday-countdown" class="hidden glass max-w-md mx-auto rounded-3xl p-6 border border-amber-300/35 space-y-4">
+                <div class="text-3xl">🎂⏳</div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-amber-300 font-bold">Strictly Sealed Until Birthday</p>
+                    <p class="text-sm text-white/90 mt-1">
+                        Unlocks on <span id="bday-target-label" class="font-bold text-amber-200"></span>
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2">
+                    <div class="bg-black/45 rounded-2xl p-2.5 border border-amber-300/25">
+                        <span id="cd-d" class="block text-xl font-bold text-amber-300">00</span>
+                        <span class="text-[10px] uppercase text-white/70">Days</span>
+                    </div>
+                    <div class="bg-black/45 rounded-2xl p-2.5 border border-amber-300/25">
+                        <span id="cd-h" class="block text-xl font-bold text-amber-300">00</span>
+                        <span class="text-[10px] uppercase text-white/70">Hours</span>
+                    </div>
+                    <div class="bg-black/45 rounded-2xl p-2.5 border border-amber-300/25">
+                        <span id="cd-m" class="block text-xl font-bold text-amber-300">00</span>
+                        <span class="text-[10px] uppercase text-white/70">Mins</span>
+                    </div>
+                    <div class="bg-black/45 rounded-2xl p-2.5 border border-amber-300/25">
+                        <span id="cd-s" class="block text-xl font-bold text-amber-300">00</span>
+                        <span class="text-[10px] uppercase text-white/70">Secs</span>
+                    </div>
+                </div>
+                <p class="text-[11px] text-white/65">
+                    Come back when the countdown hits zero to speak your magic words and open your surprise!
+                </p>
+            </div>
+
+            <!-- STRICT VOICE UNLOCK CHALLENGE PANEL -->
+            <div id="panel-voice-challenge" class="glass max-w-md mx-auto rounded-3xl p-6 border border-white/25 space-y-4">
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Say the Magic Words Out Loud</p>
+                    <p class="font-serif-luxury text-xl sm:text-2xl font-bold text-white mt-1">
+                        "<span id="display-magic-phrase" class="underline decoration-rose-400">I love you Arif</span>"
+                    </p>
+                </div>
+
+                <div>
+                    <button type="button" id="btn-mic-listen" class="w-20 h-20 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 text-white text-3xl shadow-xl mx-auto flex items-center justify-center transition transform hover:scale-105 active:scale-95">
+                        🎙️
+                    </button>
+                    <p id="mic-feedback-label" class="text-xs text-white/85 mt-2.5 font-medium">Tap mic & speak the exact magic phrase</p>
+                </div>
+
+                <div id="speech-heard-box" class="hidden rounded-xl bg-black/45 border border-white/15 px-3.5 py-2.5 text-xs text-amber-200">
+                    <span id="speech-heard-text" class="italic text-white"></span>
+                </div>
+
+                <!-- Shown ONLY if browser/device blocks or lacks microphone hardware -->
+                <div id="box-mic-hardware-fallback" class="hidden pt-3 border-t border-white/15 space-y-2">
+                    <p class="text-[11px] text-rose-200">Microphone unavailable on this browser. Type exact magic phrase:</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="input-manual-unlock" placeholder="Type exact magic phrase..." class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/20 text-white text-xs focus:outline-none">
+                        <button type="button" id="btn-manual-unlock" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shrink-0">
+                            Unlock
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE B: UNLOCKED LETTER & INTERACTIVE CELEBRATION -->
+        <section id="stage-unlocked" class="hidden space-y-6 fade-slide-in">
+
+            <!-- TOP COUPLE POLAROID PORTRAITS -->
+            <div id="unlocked-portraits-row" class="flex items-center justify-center gap-3 sm:gap-6 pt-2">
+                <div class="polaroid -rotate-3 w-36 sm:w-44 text-center">
+                    <div class="aspect-square rounded-lg overflow-hidden bg-rose-100 flex items-center justify-center">
+                        <img id="unlocked-img-sender" src="" alt="Sender" class="hidden w-full h-full object-cover">
+                        <span id="unlocked-ph-sender" class="text-4xl">🧑🏻</span>
+                    </div>
+                    <p id="unlocked-cap-sender" class="font-handwriting text-lg font-bold text-rose-900 mt-1.5">Arif</p>
+                </div>
+
+                <div class="heartbeat text-3xl sm:text-4xl drop-shadow-lg select-none">❤️</div>
+
+                <div class="polaroid rotate-3 w-36 sm:w-44 text-center">
+                    <div class="aspect-square rounded-lg overflow-hidden bg-rose-100 flex items-center justify-center">
+                        <img id="unlocked-img-receiver" src="" alt="Receiver" class="hidden w-full h-full object-cover">
+                        <span id="unlocked-ph-receiver" class="text-4xl">👩🏻</span>
+                    </div>
+                    <p id="unlocked-cap-receiver" class="font-handwriting text-lg font-bold text-rose-900 mt-1.5">My Love</p>
+                </div>
+            </div>
+
+            <!-- TOGETHER-SINCE MILESTONE COUNTER -->
+            <div id="unlocked-since-banner" class="hidden glass rounded-2xl p-4 border border-amber-300/30 text-center">
+                <p class="text-[11px] uppercase tracking-widest text-amber-300 font-semibold">✨ Loving You Every Second</p>
+                <p id="unlocked-since-text" class="font-serif-luxury text-lg sm:text-xl font-bold text-white mt-0.5"></p>
+            </div>
+
+            <!-- MAIN HANDWRITTEN LETTER PAPER -->
+            <article class="letter-paper rounded-3xl p-6 sm:p-9 space-y-5 relative overflow-hidden">
+                <div class="flex items-center justify-between border-b border-rose-200 pb-3">
+                    <span id="letter-occasion-tag" class="text-[11px] font-bold uppercase tracking-widest text-rose-600">
+                        💌 Forever Yours
+                    </span>
+                    <span class="text-lg">🌹</span>
+                </div>
+
+                <h2 id="letter-display-title" class="font-serif-luxury text-2xl sm:text-3xl font-bold text-rose-950 leading-snug">
+                    Every Heartbeat Whispers Your Name
+                </h2>
+
+                <p id="letter-display-body" class="text-sm sm:text-base text-stone-800 leading-relaxed whitespace-pre-line">
+                </p>
+
+                <div class="pt-4 border-t border-rose-200/80 flex items-end justify-between">
+                    <div>
+                        <p class="text-xs text-stone-500">With all my heart,</p>
+                        <p id="letter-display-sign" class="font-handwriting text-3xl font-bold text-rose-700 mt-0.5">Arif</p>
+                    </div>
+                    <span class="text-2xl">✨</span>
+                </div>
+            </article>
+
+            <!-- 3 THINGS I ADORE ABOUT YOU -->
+            <div id="unlocked-adore-section" class="glass rounded-3xl p-5 sm:p-6 border border-white/15 space-y-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 text-center">💖 3 Things I Adore About You</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="unlocked-adore-grid"></div>
+            </div>
+
+            <!-- SECRET TAPPABLE P.S. NOTE -->
+            <div id="unlocked-ps-card" class="glass rounded-3xl p-5 border border-amber-300/35 text-center cursor-pointer transition hover:bg-white/15">
+                <p id="ps-closed-prompt" class="text-xs font-bold text-amber-300">
+                    🤫 Tap to Open Secret "P.S." Note
+                </p>
+                <p id="ps-opened-text" class="hidden font-handwriting text-2xl text-white leading-snug"></p>
+            </div>
+
+            <!-- BOTTOM 4-PHOTO MEMORY GALLERY -->
+            <div id="unlocked-gallery-section" class="hidden glass rounded-3xl p-5 sm:p-6 border border-white/15 space-y-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 text-center">📸 Our Precious Memories (Tap to Zoom)</h3>
+                <div id="unlocked-gallery-grid" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
+            </div>
+
+            <!-- OCCASION-SPECIFIC INTERACTIVE FINALES -->
+            <div id="finale-proposal" class="hidden glass rounded-3xl p-7 text-center border border-amber-300/45 space-y-5 relative overflow-hidden">
+                <div class="text-4xl">💍✨</div>
+                <h3 id="finale-proposal-q" class="font-serif-luxury text-2xl sm:text-3xl font-bold text-white leading-snug">
+                    Will you be mine forever?
+                </h3>
+
+                <div id="proposal-buttons-stage" class="flex flex-wrap items-center justify-center gap-4 pt-2 min-h-[72px]">
+                    <button type="button" id="btn-proposal-yes" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-base shadow-xl transition-all duration-300">
+                        YES! Forever ❤️
+                    </button>
+                    <button type="button" id="btn-proposal-no" class="px-6 py-3 rounded-full bg-white/15 border border-white/25 text-white/80 font-semibold text-sm transition-all duration-200">
+                        No 🙈
+                    </button>
+                </div>
+
+                <div id="proposal-accepted-box" class="hidden space-y-2 py-2 fade-slide-in">
+                    <p class="font-handwriting text-4xl text-amber-300 font-bold">She/He Said YES! 🎉💍</p>
+                    <p class="text-xs text-white/85">Screenshot this moment & send it to <span id="prop-sender-name" class="font-bold text-white">Arif</span> right now!</p>
+                </div>
+            </div>
+
+            <div id="finale-birthday" class="hidden glass rounded-3xl p-7 text-center border border-amber-300/45 space-y-4">
+                <div id="bday-cake-emoji" class="text-5xl transition-transform duration-500">🎂</div>
+                <h3 id="bday-wish-heading" class="font-serif-luxury text-2xl font-bold text-amber-300">
+                    Make a Birthday Wish!
+                </h3>
+                <p id="bday-wish-sub" class="text-xs text-white/80">
+                    Close your eyes, make a wish, and tap below to blow out the candles!
+                </p>
+                <button type="button" id="btn-blow-candle" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold text-sm shadow-xl hover:scale-105 transition">
+                    🌬️ Blow Out the Candles
+                </button>
+            </div>
+
+            <div id="finale-love" class="hidden glass rounded-3xl p-7 text-center border border-rose-400/40 space-y-4">
+                <div class="text-4xl">🥰💖</div>
+                <h3 class="font-serif-luxury text-2xl font-bold text-white">Send a Heartbeat Back</h3>
+                <p class="text-xs text-rose-100/80">Shower the screen with love for <span id="finale-love-sender" class="font-bold text-white">Arif</span>!</p>
+                <button type="button" id="btn-send-hug" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-sm shadow-xl hover:scale-105 transition">
+                    💞 Send a Million Hugs & Kisses
+                </button>
+            </div>
+
+            <!-- Subtle Footer Creator Link (Appears only after letter is unlocked) -->
+            <div class="pt-4 text-center">
+                <button type="button" id="btn-footer-create-own" class="text-xs text-white/60 hover:text-white underline underline-offset-4 transition">
+                    ✨ Create your own SoulScript
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal for Extra Gallery Zoom -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-4">
+        <button type="button" id="btn-close-lightbox" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 text-white text-lg font-bold flex items-center justify-center">
+            ✕
+        </button>
+        <img id="lightbox-img" src="" alt="Memory Zoom" class="max-h-[75vh] max-w-full rounded-2xl shadow-2xl border border-white/20">
+        <p id="lightbox-caption" class="font-handwriting text-2xl text-amber-200 mt-3 text-center"></p>
+    </div>
+
+    <script>
+    (() => {
+        const $ = (id) => document.getElementById(id);
+
+        // =====================================================================
+        // 1. APPLICATION STATE
+        // =====================================================================
+        const state = {
+            theme: 'love',
+            picSender: '',
+            picReceiver: '',
+            extraPics: ['', '', '', ''],
+            activeData: null,
+            isPreviewMode: false,
+            isMuted: false,
+            isPlayingMusic: false,
+            countdownTimer: null,
+            musicTimer: null,
+            audioCtx: null,
+            yesScale: 1
+        };
+
+        const TEMPLATES = {
+            love: {
+                title: 'Every Heartbeat Whispers Your Name',
+                body: 'From the moment you walked into my life, every ordinary day turned into my favorite memory. You are my peace, my biggest smile, and the best part of my world. No matter where life takes us, my heart will always choose you first.',
+                adore: [
+                    'The way your eyes light up when you smile',
+                    'How safe and peaceful I feel with you',
+                    'Your pure heart that makes everything better'
+                ],
+                ps: 'P.S. Look at me right now—I am smiling just thinking about you! ❤️'
+            },
+            birthday: {
+                title: 'Happy Birthday to My Favorite Soul!',
+                body: 'Today the world celebrates the day someone truly extraordinary was born. Thank you for filling every moment with warmth, laughter, and magic. May this new year of your life bring every dream closer to your heart!',
+                adore: [
+                    'Your contagious laugh that brightens any room',
+                    'How effortlessly you make everyone feel special',
+                    'Every unforgettable memory we have built together'
+                ],
+                ps: 'P.S. Make the biggest wish today—you deserve the whole universe! 🎂✨'
+            },
+            proposal: {
+                title: 'My Forever Starts & Ends With You',
+                body: 'I have loved you in a thousand quiet moments, and I want to keep loving you through every season to come. You are my best friend, my home, and my greatest adventure. Today I am asking you with my whole heart...',
+                adore: [
+                    'The way we understand each other without words',
+                    'How you turned my life into a love story',
+                    'The future I see every time I look into your eyes'
+                ],
+                ps: 'P.S. Say YES so I can hold your hand forever! 💍❤️'
+            }
+        };
+
+        // =====================================================================
+        // 2. TOAST & CELEBRATION EFFECTS
+        // =====================================================================
+        function showToast(msg, icon = '✨') {
+            const banner = $('toast-banner');
+            $('toast-icon').textContent = icon;
+            $('toast-msg').textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(banner._t);
+            banner._t = setTimeout(() => banner.classList.add('hidden'), 3200);
+        }
+
+        function setAmbientParticles(emojis) {
+            const layer = $('ambient-layer');
+            layer.innerHTML = '';
+            for (let i = 0; i < 16; i++) {
+                const span = document.createElement('span');
+                span.className = 'ambient-particle';
+                span.textContent = emojis[i % emojis.length];
+                span.style.left = `${Math.random() * 96}%`;
+                span.style.fontSize = `${14 + Math.random() * 14}px`;
+                span.style.animationDuration = `${9 + Math.random() * 10}s`;
+                span.style.animationDelay = `${Math.random() * 8}s`;
+                layer.appendChild(span);
+            }
+        }
+
+        function launchCelebrationBurst(emojis = ['❤️', '💖', '✨', '🌹']) {
+            for (let i = 0; i < 34; i++) {
+                const el = document.createElement('span');
+                el.className = 'burst-item';
+                el.textContent = emojis[i % emojis.length];
+                el.style.left = `${20 + Math.random() * 60}vw`;
+                el.style.top = `${45 + Math.random() * 25}vh`;
+                el.style.setProperty('--dx', `${(Math.random() - 0.5) * 320}px`);
+                el.style.setProperty('--dy', `${-140 - Math.random() * 280}px`);
+                el.style.setProperty('--rot', `${(Math.random() - 0.5) * 540}deg`);
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 2300);
+            }
+        }
+
+        // =====================================================================
+        // 3. WEB AUDIO API ROMANTIC MELODY PLAYER
+        // =====================================================================
+        function syncMusicButtons() {
+            $('btn-toggle-music').textContent = state.isPlayingMusic ? '⏸️ Pause Melody' : '▶️ Play Melody';
+            $('btn-toggle-mute').textContent = state.isMuted ? '🔇 Muted' : '🔊 Sound';
+        }
+
+        function ensureAudioContext() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return null;
+                if (!state.audioCtx || state.audioCtx.state === 'closed') {
+                    state.audioCtx = new AudioCtx();
+                }
+                if (state.audioCtx.state === 'suspended') {
+                    state.audioCtx.resume().catch(() => {});
+                }
+                return state.audioCtx;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function stopMelody() {
+            clearInterval(state.musicTimer);
+            state.musicTimer = null;
+            state.isPlayingMusic = false;
+            syncMusicButtons();
+        }
+
+        function startMelody(theme, loopForever = true) {
+            const activeTheme = theme || (state.activeData && state.activeData.c) || state.theme || 'love';
+            const ctx = ensureAudioContext();
+            if (!ctx) {
+                showToast('Audio not supported on this device', '⚠️');
+                return;
+            }
+
+            const melodies = {
+                love: [523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33],
+                birthday: [392.00, 392.00, 440.00, 392.00, 523.25, 493.88, 392.00, 392.00, 440.00, 392.00, 587.33, 523.25],
+                proposal: [440.00, 554.37, 659.25, 880.00, 739.99, 659.25, 880.00, 1108.73]
+            };
+            const notes = melodies[activeTheme] || melodies.love;
+            let step = 0;
+
+            clearInterval(state.musicTimer);
+            state.isPlayingMusic = true;
+            syncMusicButtons();
+
+            const playStep = () => {
+                if (!state.isPlayingMusic) {
+                    clearInterval(state.musicTimer);
+                    return;
+                }
+                if (step >= notes.length) {
+                    if (loopForever) {
+                        step = 0;
+                    } else {
+                        stopMelody();
+                        return;
+                    }
+                }
+                if (!state.isMuted) {
+                    try {
+                        if (ctx.state === 'suspended') {
+                            ctx.resume().catch(() => {});
+                        }
+                        const now = ctx.currentTime;
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(notes[step], now);
+                        gain.gain.setValueAtTime(0.001, now);
+                        gain.gain.linearRampToValueAtTime(0.14, now + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.68);
+                    } catch (e) {
+                        // Ignore transient oscillator errors
+                    }
+                }
+                step++;
+            };
+
+            const begin = () => {
+                playStep();
+                state.musicTimer = setInterval(playStep, 390);
+            };
+
+            if (ctx.state === 'suspended') {
+                ctx.resume().then(begin).catch(begin);
+            } else {
+                begin();
+            }
+        }
+
+        // =====================================================================
+        // 4. IMAGE COMPRESSION (KEEPS SHAREABLE URL & QR COMPACT)
+        // =====================================================================
+        function compressImageFile(file, maxSize = 180, quality = 0.55) {
+            return new Promise((resolve) => {
+                if (!file) return resolve('');
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > h && w > maxSize) {
+                            h = Math.round((h * maxSize) / w);
+                            w = maxSize;
+                        } else if (h >= w && h > maxSize) {
+                            w = Math.round((w * maxSize) / h);
+                            h = maxSize;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => resolve('');
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => resolve('');
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // =====================================================================
+        // 5. PURE JS BUILT-IN QR CODE GENERATOR (ALWAYS DRAWS REAL MATRIX)
+        // =====================================================================
+        const QRGen = (() => {
+            const EXP = new Uint8Array(512);
+            const LOG = new Uint8Array(256);
+            let x = 1;
+            for (let i = 0; i < 255; i++) {
+                EXP[i] = x;
+                LOG[x] = i;
+                x <<= 1;
+                if (x & 0x100) x ^= 0x11d;
+            }
+            for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+            function gfMul(a, b) {
+                return a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]];
+            }
+
+            function rsGeneratorPoly(deg) {
+                let poly = [1];
+                for (let i = 0; i < deg; i++) {
+                    const next = new Array(poly.length + 1).fill(0);
+                    const factor = EXP[i];
+                    for (let j = 0; j < poly.length; j++) {
+                        next[j] ^= poly[j];
+                        next[j + 1] ^= gfMul(poly[j], factor);
+                    }
+                    poly = next;
+                }
+                return poly;
+            }
+
+            function rsCompute(data, ecLen) {
+                const gen = rsGeneratorPoly(ecLen);
+                const res = new Array(ecLen).fill(0);
+                for (let i = 0; i < data.length; i++) {
+                    const factor = data[i] ^ res[0];
+                    res.shift();
+                    res.push(0);
+                    for (let j = 0; j < ecLen; j++) {
+                        res[j] ^= gfMul(gen[j + 1], factor);
+                    }
+                }
+                return res;
+            }
+
+            const VER_INFO = [
+                null,
+                [26, 7, 1, 19, 0, 0], [44, 10, 1, 34, 0, 0], [70, 15, 1, 55, 0, 0],
+                [100, 20, 1, 80, 0, 0], [134, 26, 1, 108, 0, 0], [172, 18, 2, 68, 0, 0],
+                [196, 20, 2, 78, 0, 0], [242, 24, 2, 97, 0, 0], [292, 30, 2, 116, 0, 0],
+                [346, 18, 2, 68, 2, 69], [404, 20, 4, 81, 0, 0], [466, 24, 2, 92, 2, 93],
+                [532, 26, 4, 107, 0, 0], [581, 30, 3, 115, 1, 116], [655, 22, 5, 87, 1, 88],
+                [733, 24, 5, 98, 1, 99], [815, 28, 1, 107, 5, 108], [901, 30, 5, 120, 1, 121],
+                [991, 28, 3, 113, 4, 114], [1085, 28, 3, 107, 5, 108], [1156, 28, 4, 116, 4, 117],
+                [1258, 28, 2, 111, 7, 112], [1364, 30, 4, 121, 5, 122], [1474, 30, 6, 117, 4, 118],
+                [1588, 26, 8, 106, 4, 107], [1706, 28, 10, 114, 2, 115], [1828, 30, 8, 122, 4, 123],
+                [1921, 30, 3, 117, 10, 118], [2051, 30, 7, 116, 7, 117], [2185, 30, 5, 115, 10, 116],
+                [2323, 30, 13, 115, 3, 116], [2465, 30, 17, 115, 0, 0], [2611, 30, 17, 115, 1, 116],
+                [2761, 30, 13, 115, 6, 116], [2876, 30, 12, 121, 7, 122], [3034, 30, 6, 121, 14, 122],
+                [3196, 30, 17, 122, 4, 123], [3362, 30, 4, 122, 18, 123], [3532, 30, 20, 117, 4, 118],
+                [3706, 30, 19, 118, 6, 119]
+            ];
+
+            const ALIGN_POS = [
+                null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+                [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54],
+                [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70],
+                [6, 26, 50, 74], [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86],
+                [6, 34, 62, 90], [6, 28, 50, 72, 94], [6, 26, 50, 74, 98],
+                [6, 30, 54, 78, 102], [6, 28, 54, 80, 106], [6, 32, 58, 84, 110],
+                [6, 30, 58, 86, 114], [6, 34, 62, 90, 118], [6, 26, 50, 74, 98, 122],
+                [6, 30, 54, 78, 102, 126], [6, 26, 52, 78, 104, 130],
+                [6, 30, 56, 82, 108, 134], [6, 34, 60, 86, 112, 138],
+                [6, 30, 58, 86, 114, 142], [6, 34, 62, 90, 118, 146],
+                [6, 30, 54, 78, 102, 126, 150], [6, 24, 50, 76, 102, 128, 154],
+                [6, 28, 54, 80, 106, 132, 158], [6, 32, 58, 84, 110, 136, 162],
+                [6, 26, 54, 82, 110, 138, 166], [6, 30, 58, 86, 114, 142, 170]
+            ];
+
+            function makeMatrix(text) {
+                const bytes = new TextEncoder().encode(text);
+                if (bytes.length > 2900) return null;
+
+                let ver = 1;
+                while (ver <= 40) {
+                    const info = VER_INFO[ver];
+                    const dataCap = info[2] * info[3] + info[4] * info[5];
+                    const headerBits = 4 + (ver < 10 ? 8 : 16);
+                    if (Math.ceil((headerBits + bytes.length * 8) / 8) <= dataCap) break;
+                    ver++;
+                }
+                if (ver > 40) return null;
+
+                const info = VER_INFO[ver];
+                const dataCap = info[2] * info[3] + info[4] * info[5];
+                const bits = [];
+                const pushBits = (val, len) => {
+                    for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+                };
+
+                pushBits(0b0100, 4);
+                pushBits(bytes.length, ver < 10 ? 8 : 16);
+                for (const b of bytes) pushBits(b, 8);
+                const maxBits = dataCap * 8;
+                pushBits(0, Math.min(4, maxBits - bits.length));
+                while (bits.length % 8 !== 0) bits.push(0);
+
+                const dataCW = [];
+                for (let i = 0; i < bits.length; i += 8) {
+                    let b = 0;
+                    for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+                    dataCW.push(b);
+                }
+                const pads = [0xec, 0x11];
+                let pIdx = 0;
+                while (dataCW.length < dataCap) {
+                    dataCW.push(pads[pIdx % 2]);
+                    pIdx++;
+                }
+
+                const blocks = [];
+                const ecBlocks = [];
+                let offset = 0;
+                for (let g = 0; g < 2; g++) {
+                    const numB = g === 0 ? info[2] : info[4];
+                    const lenB = g === 0 ? info[3] : info[5];
+                    for (let b = 0; b < numB; b++) {
+                        const slice = dataCW.slice(offset, offset + lenB);
+                        offset += lenB;
+                        blocks.push(slice);
+                        ecBlocks.push(rsCompute(slice, info[1]));
+                    }
+                }
+
+                const finalCW = [];
+                const maxDataLen = Math.max(info[3], info[5]);
+                for (let i = 0; i < maxDataLen; i++) {
+                    for (const b of blocks) if (i < b.length) finalCW.push(b[i]);
+                }
+                for (let i = 0; i < info[1]; i++) {
+                    for (const e of ecBlocks) if (i < e.length) finalCW.push(e[i]);
+                }
+
+                const size = ver * 4 + 17;
+                const mod = Array.from({ length: size }, () => new Array(size).fill(null));
+                const func = Array.from({ length: size }, () => new Array(size).fill(false));
+
+                const setMod = (r, c, val, isFunc = true) => {
+                    if (r >= 0 && r < size && c >= 0 && c < size) {
+                        mod[r][c] = val ? 1 : 0;
+                        if (isFunc) func[r][c] = true;
+                    }
+                };
+
+                const placeFinder = (r, c) => {
+                    for (let dr = -1; dr <= 7; dr++) {
+                        for (let dc = -1; dc <= 7; dc++) {
+                            const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                            const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+                            const inInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+                            setMod(r + dr, c + dc, inOuter && (onBorder || inInner));
+                        }
+                    }
+                };
+                placeFinder(0, 0);
+                placeFinder(0, size - 7);
+                placeFinder(size - 7, 0);
+
+                const ap = ALIGN_POS[ver];
+                for (const r of ap) {
+                    for (const c of ap) {
+                        if (func[r][c]) continue;
+                        for (let dr = -2; dr <= 2; dr++) {
+                            for (let dc = -2; dc <= 2; dc++) {
+                                const val = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+                                setMod(r + dr, c + dc, val);
+                            }
+                        }
+                    }
+                }
+
+                for (let i = 8; i < size - 8; i++) {
+                    if (!func[6][i]) setMod(6, i, i % 2 === 0);
+                    if (!func[i][6]) setMod(i, 6, i % 2 === 0);
+                }
+
+                for (let i = 0; i < 9; i++) {
+                    if (i !== 6) {
+                        func[8][i] = true;
+                        func[i][8] = true;
+                    }
+                }
+                for (let i = 0; i < 8; i++) {
+                    func[8][size - 1 - i] = true;
+                    func[size - 1 - i][8] = true;
+                }
+                setMod(size - 8, 8, 1);
+
+                if (ver >= 7) {
+                    for (let i = 0; i < 6; i++) {
+                        for (let j = 0; j < 3; j++) {
+                            func[i][size - 11 + j] = true;
+                            func[size - 11 + j][i] = true;
+                        }
+                    }
+                }
+
+                const allBits = [];
+                for (const cw of finalCW) {
+                    for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+                }
+
+                let bitIdx = 0;
+                let upward = true;
+                for (let right = size - 1; right >= 1; right -= 2) {
+                    if (right === 6) right = 5;
+                    for (let step = 0; step < size; step++) {
+                        const r = upward ? size - 1 - step : step;
+                        for (let dx = 0; dx < 2; dx++) {
+                            const c = right - dx;
+                            if (!func[r][c]) {
+                                const rawBit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                                const masked = ((r + c) % 2 === 0) ? (rawBit ^ 1) : rawBit;
+                                mod[r][c] = masked;
+                            }
+                        }
+                    }
+                    upward = !upward;
+                }
+
+                const fmt = 0x77c4;
+                for (let i = 0; i <= 5; i++) setMod(8, i, (fmt >> (14 - i)) & 1);
+                setMod(8, 7, (fmt >> 8) & 1);
+                setMod(8, 8, (fmt >> 7) & 1);
+                setMod(7, 8, (fmt >> 6) & 1);
+                for (let i = 0; i <= 5; i++) setMod(5 - i, 8, (fmt >> i) & 1);
+
+                for (let i = 0; i < 8; i++) setMod(8, size - 1 - i, (fmt >> i) & 1);
+                for (let i = 0; i < 7; i++) setMod(size - 7 + i, 8, (fmt >> (14 - i)) & 1);
+
+                if (ver >= 7) {
+                    let rem = ver;
+                    for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1f25);
+                    const vBits = (ver << 12) | rem;
+                    for (let i = 0; i < 18; i++) {
+                        const bit = (vBits >> i) & 1;
+                        const r = Math.floor(i / 3);
+                        const c = size - 11 + (i % 3);
+                        setMod(r, c, bit);
+                        setMod(c, r, bit);
+                    }
+                }
+
+                return mod;
+            }
+
+            return { makeMatrix };
+        })();
+
+        function buildCompactQrPayload(fullPayload) {
+            return {
+                c: fullPayload.c,
+                s: fullPayload.s,
+                r: fullPayload.r,
+                bd: fullPayload.bd,
+                sd: fullPayload.sd,
+                vm: fullPayload.vm,
+                cp: fullPayload.cp,
+                t: fullPayload.t,
+                b: fullPayload.b,
+                pq: fullPayload.pq,
+                a: fullPayload.a,
+                ps: fullPayload.ps
+            };
+        }
+
+        function drawCleanQRCode(canvas, fullUrl, compactUrl) {
+            const ctx = canvas.getContext('2d');
+            const sizePx = 180;
+            canvas.width = sizePx;
+            canvas.height = sizePx;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, sizePx, sizePx);
+
+            let matrix = QRGen.makeMatrix(fullUrl);
+            if (!matrix && compactUrl) {
+                matrix = QRGen.makeMatrix(compactUrl);
+            }
+            if (!matrix) {
+                const originFallback = window.location.href.split('#')[0] || 'https://soulscript.app';
+                matrix = QRGen.makeMatrix(originFallback);
+            }
+            if (!matrix) return;
+
+            const n = matrix.length;
+            const quiet = 3;
+            const cell = sizePx / (n + quiet * 2);
+            ctx.fillStyle = '#111827';
+
+            for (let r = 0; r < n; r++) {
+                for (let c = 0; c < n; c++) {
+                    if (matrix[r][c] === 1) {
+                        ctx.fillRect(
+                            Math.floor((c + quiet) * cell),
+                            Math.floor((r + quiet) * cell),
+                            Math.ceil(cell),
+                            Math.ceil(cell)
+                        );
+                    }
+                }
+            }
+        }
+
+        // =====================================================================
+        // 6. PAYLOAD ENCODING / DECODING (UTF-8 SAFE BASE64)
+        // =====================================================================
+        function encodePayload(obj) {
+            const json = JSON.stringify(obj);
+            const bytes = new TextEncoder().encode(json);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodePayload(str) {
+            let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const json = new TextDecoder().decode(bytes);
+            return JSON.parse(json);
+        }
+
+        function getMagicPhrase(theme, senderName, mode, customPhrase) {
+            const cleanSender = (senderName || 'Arif').trim();
+            if (mode === 'custom' && customPhrase && customPhrase.trim()) {
+                return customPhrase.trim();
+            }
+            if (theme === 'birthday') {
+                return `Thank you ${cleanSender}`;
+            }
+            return `I love you ${cleanSender}`;
+        }
+
+        function updateLiveSummary() {
+            const sender = $('input-sender').value.trim() || 'Arif';
+            const receiver = $('input-receiver').value.trim() || 'My Love';
+            const mode = $('select-voice-mode').value;
+            const custom = $('input-custom-phrase').value;
+            const phrase = getMagicPhrase(state.theme, sender, mode, custom);
+
+            $('preview-magic-phrase').textContent = `"${phrase}"`;
+            $('summary-rec-name').textContent = receiver;
+            $('summary-phrase').textContent = `"${phrase}"`;
+        }
+
+        function switchTheme(newTheme) {
+            state.theme = newTheme;
+            document.body.className = `theme-${newTheme}`;
+
+            document.querySelectorAll('.theme-card').forEach((btn) => {
+                const isSelected = btn.dataset.theme === newTheme;
+                btn.classList.toggle('border-2', isSelected);
+                btn.classList.toggle('border-rose-400', isSelected && newTheme === 'love');
+                btn.classList.toggle('border-amber-400', isSelected && newTheme === 'birthday');
+                btn.classList.toggle('border-pink-400', isSelected && newTheme === 'proposal');
+                btn.classList.toggle('bg-white/20', isSelected);
+                btn.classList.toggle('bg-white/5', !isSelected);
+            });
+
+            $('box-birthday-date').classList.toggle('hidden', newTheme !== 'birthday');
+            $('box-proposal-question').classList.toggle('hidden', newTheme !== 'proposal');
+
+            if (newTheme === 'birthday') {
+                setAmbientParticles(['🎂', '🎈', '✨', '🎊']);
+            } else if (newTheme === 'proposal') {
+                setAmbientParticles(['💍', '✨', '❤️', '💫']);
+            } else {
+                setAmbientParticles(['❤️', '🌹', '✨', '💖']);
+            }
+            updateLiveSummary();
+        }
+
+        function collectPayload() {
+            const sender = $('input-sender').value.trim();
+            const receiver = $('input-receiver').value.trim();
+            const body = $('input-body').value.trim();
+
+            if (!sender || !receiver) {
+                showToast('Please enter both Sender & Receiver names!', '⚠️');
+                return null;
+            }
+            if (!body) {
+                showToast('Please write your letter message!', '✍️');
+                return null;
+            }
+            if (state.theme === 'birthday' && !$('input-bday-date').value) {
+                showToast('Please select the exact Birthday Date!', '📅');
+                return null;
+            }
+
+            const gallery = [];
+            for (let i = 0; i < 4; i++) {
+                if (state.extraPics[i]) {
+                    gallery.push({
+                        img: state.extraPics[i],
+                        cap: $(`extra-cap-${i}`).value.trim()
+                    });
+                }
+            }
+
+            return {
+                c: state.theme,
+                s: sender,
+                r: receiver,
+                bd: state.theme === 'birthday' ? $('input-bday-date').value : '',
+                sd: $('input-since-date').value || '',
+                vm: $('select-voice-mode').value,
+                cp: $('input-custom-phrase').value.trim(),
+                t: $('input-title').value.trim() || 'A Letter From My Heart',
+                b: body,
+                pq: $('input-proposal-q').value.trim() || 'Will you be mine forever?',
+                a: [
+                    $('input-adore-1').value.trim(),
+                    $('input-adore-2').value.trim(),
+                    $('input-adore-3').value.trim()
+                ].filter(Boolean),
+                ps: $('input-ps-note').value.trim(),
+                psImg: state.picSender,
+                prImg: state.picReceiver,
+                gal: gallery
+            };
+        }
+
+        // =====================================================================
+        // 7. RECEIVER EXPERIENCE & STRICT BIRTHDAY DATE + VOICE LOCK
+        // =====================================================================
+        function getLocalTodayYYYYMMDD() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatNiceDate(isoDate) {
+            if (!isoDate) return '';
+            const [y, m, d] = isoDate.split('-').map(Number);
+            return new Date(y, m - 1, d).toLocaleDateString('en-US', {
+                month: 'long', day: 'numeric', year: 'numeric'
+            });
+        }
+
+        function isDateReached(isoDate) {
+            if (!isoDate) return true;
+            return getLocalTodayYYYYMMDD() >= isoDate;
+        }
+
+        function runBirthdayCountdown(isoDate) {
+            clearInterval(state.countdownTimer);
+            const [y, m, d] = isoDate.split('-').map(Number);
+            const target = new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
+
+            const updateClock = () => {
+                const diff = target - Date.now();
+                if (diff <= 0 || isDateReached(isoDate)) {
+                    clearInterval(state.countdownTimer);
+                    $('panel-bday-countdown').classList.add('hidden');
+                    $('panel-voice-challenge').classList.remove('hidden');
+                    $('rec-lock-badge').textContent = '🎂 Birthday Arrived! Speak to Unlock';
+                    $('env-seal-sub').textContent = 'Tap wax seal & speak magic words';
+                    showToast("🎉 It's the Birthday! Speak the magic words!", '🎂');
+                    return;
+                }
+                const days = Math.floor(diff / 86400000);
+                const hrs = Math.floor((diff / 3600000) % 24);
+                const mins = Math.floor((diff / 60000) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                $('cd-d').textContent = String(days).padStart(2, '0');
+                $('cd-h').textContent = String(hrs).padStart(2, '0');
+                $('cd-m').textContent = String(mins).padStart(2, '0');
+                $('cd-s').textContent = String(secs).padStart(2, '0');
+            };
+            updateClock();
+            state.countdownTimer = setInterval(updateClock, 1000);
+        }
+
+        function openReceiverView(data, isPreview) {
+            state.activeData = data;
+            state.isPreviewMode = isPreview;
+            state.yesScale = 1;
+
+            document.body.className = `theme-${data.c || 'love'}`;
+            $('view-creator').classList.add('hidden');
+            $('view-receiver').classList.remove('hidden');
+
+            $('btn-back-creator').classList.toggle('hidden', !isPreview);
+
+            $('stage-locked').classList.remove('hidden');
+            $('stage-unlocked').classList.add('hidden');
+            $('envelope-box').classList.remove('envelope-opened');
+            $('box-mic-hardware-fallback').classList.add('hidden');
+            $('speech-heard-box').classList.add('hidden');
+            $('input-manual-unlock').value = '';
+
+            const env = $('envelope-box');
+            const flap = $('envelope-flap');
+            if (data.c === 'birthday') {
+                env.className = 'envelope-card bg-gradient-to-br from-indigo-700 via-purple-800 to-slate-950 border border-amber-300/40 flex flex-col items-center justify-end pb-5';
+                flap.className = 'envelope-flap bg-gradient-to-b from-amber-500 to-amber-700';
+                setAmbientParticles(['🎂', '🎈', '✨', '🎊']);
+            } else if (data.c === 'proposal') {
+                env.className = 'envelope-card bg-gradient-to-br from-rose-800 via-pink-900 to-slate-950 border border-pink-300/40 flex flex-col items-center justify-end pb-5';
+                flap.className = 'envelope-flap bg-gradient-to-b from-rose-600 to-rose-900';
+                setAmbientParticles(['💍', '✨', '❤️', '💫']);
+            } else {
+                env.className = 'envelope-card bg-gradient-to-br from-rose-700 via-rose-800 to-rose-950 border border-rose-300/30 flex flex-col items-center justify-end pb-5';
+                flap.className = 'envelope-flap bg-gradient-to-b from-rose-600 to-rose-800';
+                setAmbientParticles(['❤️', '🌹', '💖', '✨']);
+            }
+
+            const phrase = getMagicPhrase(data.c, data.s, data.vm, data.cp);
+            data._phrase = phrase;
+
+            $('rec-name-title').textContent = data.r;
+            $('rec-sender-title').textContent = data.s;
+            $('env-name-label').textContent = data.r;
+            $('display-magic-phrase').textContent = phrase;
+
+            if (data.c === 'birthday' && data.bd && !isDateReached(data.bd)) {
+                $('panel-bday-countdown').classList.remove('hidden');
+                $('panel-voice-challenge').classList.add('hidden');
+                $('rec-lock-badge').textContent = '⏳ Sealed Until Birthday';
+                $('env-seal-sub').textContent = `Opens on ${formatNiceDate(data.bd)}`;
+                $('bday-target-label').textContent = formatNiceDate(data.bd);
+                runBirthdayCountdown(data.bd);
+            } else {
+                $('panel-bday-countdown').classList.add('hidden');
+                $('panel-voice-challenge').classList.remove('hidden');
+                $('rec-lock-badge').textContent = data.c === 'proposal' ? '💍 Sacred Proposal Vault' : '🔒 Voice-Sealed Delivery';
+                $('env-seal-sub').textContent = 'Tap wax seal & speak magic words';
+            }
+        }
+
+        function normalizePhrase(s) {
+            return (s || '')
+                .toLowerCase()
+                .replace(/[^\p{L}\p{N}\s]/gu, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function matchSpokenPhrase(spoken, target) {
+            const a = normalizePhrase(spoken);
+            const b = normalizePhrase(target);
+            if (!a || !b) return false;
+            return a.includes(b);
+        }
+
+        function triggerMicUnlock() {
+            if (state.activeData && state.activeData.c === 'birthday' && state.activeData.bd && !isDateReached(state.activeData.bd)) {
+                showToast(`Strictly locked until ${formatNiceDate(state.activeData.bd)}!`, '⏳');
+                return;
+            }
+
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) {
+                $('mic-feedback-label').textContent = 'Voice API not supported on this browser.';
+                $('box-mic-hardware-fallback').classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const rec = new SR();
+                rec.lang = 'en-IN';
+                rec.interimResults = true;
+                rec.maxAlternatives = 3;
+                const micBtn = $('btn-mic-listen');
+                const label = $('mic-feedback-label');
+                let unlocked = false;
+
+                rec.onstart = () => {
+                    micBtn.classList.add('pulse-mic');
+                    label.textContent = '🎙️ Listening... Say the magic phrase clearly!';
+                    $('speech-heard-box').classList.remove('hidden');
+                    $('speech-heard-text').textContent = 'Listening...';
+                };
+
+                rec.onresult = (e) => {
+                    let latestTranscript = '';
+                    let matched = false;
+
+                    for (let i = e.resultIndex; i < e.results.length; i++) {
+                        for (let alt = 0; alt < e.results[i].length; alt++) {
+                            const txt = e.results[i][alt].transcript;
+                            if (alt === 0) latestTranscript = txt;
+                            if (matchSpokenPhrase(txt, state.activeData._phrase)) {
+                                matched = true;
+                                latestTranscript = txt;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (matched && !unlocked) {
+                        unlocked = true;
+                        $('speech-heard-text').textContent = `✅ Matched: "${latestTranscript}"`;
+                        rec.stop();
+                        performGrandUnlock();
+                    } else if (latestTranscript.trim()) {
+                        $('speech-heard-text').textContent = `You said: "${latestTranscript.trim()}" — Say: "${state.activeData._phrase}"`;
+                    }
+                };
+
+                rec.onerror = (event) => {
+                    micBtn.classList.remove('pulse-mic');
+                    const err = event && event.error ? event.error : 'not-allowed';
+                    if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+                        label.textContent = 'Microphone access blocked or unavailable.';
+                        $('box-mic-hardware-fallback').classList.remove('hidden');
+                    } else {
+                        label.textContent = `Didn't catch that. Tap mic & say: "${state.activeData._phrase}"`;
+                    }
+                };
+
+                rec.onend = () => {
+                    micBtn.classList.remove('pulse-mic');
+                    if (!unlocked) {
+                        label.textContent = `Tap mic again & say: "${state.activeData._phrase}"`;
+                    }
+                };
+
+                rec.start();
+            } catch (err) {
+                $('mic-feedback-label').textContent = 'Microphone unavailable in this environment.';
+                $('box-mic-hardware-fallback').classList.remove('hidden');
+            }
+        }
+
+        function performGrandUnlock() {
+            const data = state.activeData;
+            $('envelope-box').classList.add('envelope-opened');
+            startMelody(data.c, true);
+            launchCelebrationBurst(
+                data.c === 'birthday' ? ['🎂', '🎈', '🎉', '✨'] :
+                data.c === 'proposal' ? ['💍', '❤️', '✨', '🥂'] :
+                ['❤️', '💖', '🌹', '✨']
+            );
+
+            setTimeout(() => {
+                $('stage-locked').classList.add('hidden');
+                $('stage-unlocked').classList.remove('hidden');
+                renderUnlockedLetter(data);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 950);
+        }
+
+        function renderUnlockedLetter(data) {
+            $('unlocked-cap-sender').textContent = data.s;
+            $('unlocked-cap-receiver').textContent = data.r;
+
+            if (data.psImg) {
+                $('unlocked-img-sender').src = data.psImg;
+                $('unlocked-img-sender').classList.remove('hidden');
+                $('unlocked-ph-sender').classList.add('hidden');
+            } else {
+                $('unlocked-img-sender').classList.add('hidden');
+                $('unlocked-ph-sender').classList.remove('hidden');
+            }
+
+            if (data.prImg) {
+                $('unlocked-img-receiver').src = data.prImg;
+                $('unlocked-img-receiver').classList.remove('hidden');
+                $('unlocked-ph-receiver').classList.add('hidden');
+            } else {
+                $('unlocked-img-receiver').classList.add('hidden');
+                $('unlocked-ph-receiver').classList.remove('hidden');
+            }
+
+            if (data.sd) {
+                const [y, m, d] = data.sd.split('-').map(Number);
+                const startMs = new Date(y, m - 1, d).getTime();
+                const diffDays = Math.max(1, Math.floor((Date.now() - startMs) / 86400000));
+                const diffHours = diffDays * 24;
+                $('unlocked-since-banner').classList.remove('hidden');
+                $('unlocked-since-text').textContent = `${diffDays.toLocaleString()} Days (${diffHours.toLocaleString()}+ Hours) Together`;
+            } else {
+                $('unlocked-since-banner').classList.add('hidden');
+            }
+
+            const tagMap = {
+                love: '💌 Sealed Love Letter',
+                birthday: '🎂 Special Birthday Keepsake',
+                proposal: '💍 Sacred Proposal Letter'
+            };
+            $('letter-occasion-tag').textContent = tagMap[data.c] || '💌 Forever Yours';
+            $('letter-display-title').textContent = data.t;
+            $('letter-display-body').textContent = data.b;
+            $('letter-display-sign').textContent = data.s;
+
+            const adoreGrid = $('unlocked-adore-grid');
+            adoreGrid.innerHTML = '';
+            if (data.a && data.a.length) {
+                $('unlocked-adore-section').classList.remove('hidden');
+                data.a.forEach((item, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'rounded-2xl bg-black/35 border border-white/15 p-3.5 text-center space-y-1';
+                    card.innerHTML = `
+                        <span class="inline-block text-xs font-bold text-amber-300">#${idx + 1}</span>
+                        <p class="text-xs text-white/90 leading-relaxed">${escapeHtml(item)}</p>
+                    `;
+                    adoreGrid.appendChild(card);
+                });
+            } else {
+                $('unlocked-adore-section').classList.add('hidden');
+            }
+
+            if (data.ps) {
+                $('unlocked-ps-card').classList.remove('hidden');
+                $('ps-closed-prompt').classList.remove('hidden');
+                $('ps-opened-text').classList.add('hidden');
+                $('ps-opened-text').textContent = data.ps;
+            } else {
+                $('unlocked-ps-card').classList.add('hidden');
+            }
+
+            const galGrid = $('unlocked-gallery-grid');
+            galGrid.innerHTML = '';
+            if (data.gal && data.gal.length) {
+                $('unlocked-gallery-section').classList.remove('hidden');
+                data.gal.forEach((item, i) => {
+                    const div = document.createElement('div');
+                    div.className = `polaroid ${i % 2 === 0 ? '-rotate-1' : 'rotate-1'} cursor-pointer text-center`;
+                    div.innerHTML = `
+                        <div class="aspect-square rounded-lg overflow-hidden bg-stone-200">
+                            <img src="${item.img}" alt="Memory" class="w-full h-full object-cover">
+                        </div>
+                        <p class="font-handwriting text-base font-bold text-rose-900 mt-1.5 truncate">${escapeHtml(item.cap || 'Sweet Memory')}</p>
+                    `;
+                    div.addEventListener('click', () => {
+                        $('lightbox-img').src = item.img;
+                        $('lightbox-caption').textContent = item.cap || 'Sweet Memory';
+                        $('lightbox-modal').classList.remove('hidden');
+                    });
+                    galGrid.appendChild(div);
+                });
+            } else {
+                $('unlocked-gallery-section').classList.add('hidden');
+            }
+
+            $('finale-proposal').classList.add('hidden');
+            $('finale-birthday').classList.add('hidden');
+            $('finale-love').classList.add('hidden');
+
+            if (data.c === 'proposal') {
+                $('finale-proposal').classList.remove('hidden');
+                $('finale-proposal-q').textContent = data.pq || 'Will you be mine forever?';
+                $('prop-sender-name').textContent = data.s;
+                $('proposal-buttons-stage').classList.remove('hidden');
+                $('proposal-accepted-box').classList.add('hidden');
+                const noBtn = $('btn-proposal-no');
+                noBtn.style.transform = 'translate(0, 0)';
+                $('btn-proposal-yes').style.transform = 'scale(1)';
+            } else if (data.c === 'birthday') {
+                $('finale-birthday').classList.remove('hidden');
+                $('bday-cake-emoji').textContent = '🎂';
+                $('bday-wish-heading').textContent = `Happy Birthday, ${data.r}!`;
+                $('bday-wish-sub').textContent = 'Close your eyes, make a wish, and blow out the candles!';
+                $('btn-blow-candle').classList.remove('hidden');
+            } else {
+                $('finale-love').classList.remove('hidden');
+                $('finale-love-sender').textContent = data.s;
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // =====================================================================
+        // 8. EVENT LISTENERS & INITIALIZATION
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.theme-card').forEach((btn) => {
+                btn.addEventListener('click', () => switchTheme(btn.dataset.theme));
+            });
+
+            ['input-sender', 'input-receiver', 'input-custom-phrase'].forEach((id) => {
+                $(id).addEventListener('input', updateLiveSummary);
+            });
+
+            $('select-voice-mode').addEventListener('change', (e) => {
+                $('box-custom-phrase').classList.toggle('hidden', e.target.value !== 'custom');
+                updateLiveSummary();
+            });
+
+            $('btn-fill-template').addEventListener('click', () => {
+                const tpl = TEMPLATES[state.theme] || TEMPLATES.love;
+                $('input-title').value = tpl.title;
+                $('input-body').value = tpl.body;
+                $('input-adore-1').value = tpl.adore[0];
+                $('input-adore-2').value = tpl.adore[1];
+                $('input-adore-3').value = tpl.adore[2];
+                $('input-ps-note').value = tpl.ps;
+                showToast('Romantic template filled!', '✨');
+            });
+
+            $('file-pic-sender').addEventListener('change', async (e) => {
+                const dataUrl = await compressImageFile(e.target.files[0], 180, 0.55);
+                if (dataUrl) {
+                    state.picSender = dataUrl;
+                    $('preview-pic-sender').src = dataUrl;
+                    $('preview-pic-sender').classList.remove('hidden');
+                    $('placeholder-pic-sender').classList.add('hidden');
+                    showToast('Your portrait added!', '📸');
+                }
+            });
+
+            $('file-pic-receiver').addEventListener('change', async (e) => {
+                const dataUrl = await compressImageFile(e.target.files[0], 180, 0.55);
+                if (dataUrl) {
+                    state.picReceiver = dataUrl;
+                    $('preview-pic-receiver').src = dataUrl;
+                    $('preview-pic-receiver').classList.remove('hidden');
+                    $('placeholder-pic-receiver').classList.add('hidden');
+                    showToast('Their portrait added!', '📸');
+                }
+            });
+
+            document.querySelectorAll('.extra-file-input').forEach((inp) => {
+                inp.addEventListener('change', async (e) => {
+                    const slot = Number(inp.dataset.slot);
+                    const dataUrl = await compressImageFile(e.target.files[0], 180, 0.52);
+                    if (dataUrl) {
+                        state.extraPics[slot] = dataUrl;
+                        $(`extra-prev-${slot}`).src = dataUrl;
+                        $(`extra-prev-${slot}`).classList.remove('hidden');
+                        $(`extra-ph-${slot}`).classList.add('hidden');
+                        showToast(`Gallery photo #${slot + 1} added!`, '🖼️');
+                    }
+                });
+            });
+
+            $('btn-generate-share').addEventListener('click', () => {
+                const payload = collectPayload();
+                if (!payload) return;
+
+                const baseUrl = window.location.href.split('#')[0];
+                const fullUrl = `${baseUrl}#letter=${encodePayload(payload)}`;
+                const compactUrl = `${baseUrl}#letter=${encodePayload(buildCompactQrPayload(payload))}`;
+
+                $('output-share-url').value = fullUrl;
+                $('share-result-panel').classList.remove('hidden');
+                drawCleanQRCode($('qr-canvas'), fullUrl, compactUrl);
+                showToast('Magic Link & QR Code ready!', '🎉');
+            });
+
+            $('btn-copy-link').addEventListener('click', () => {
+                const input = $('output-share-url');
+                input.select();
+                input.setSelectionRange(0, 99999);
+                try {
+                    document.execCommand('copy');
+                    showToast('Link copied to clipboard!', '📋');
+                } catch (e) {
+                    showToast('Select & copy the link manually.', '🔗');
+                }
+            });
+
+            $('btn-download-qr').addEventListener('click', () => {
+                const canvas = $('qr-canvas');
+                const a = document.createElement('a');
+                a.download = 'SoulScript-QR.png';
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+                showToast('QR Code image downloaded!', '⬇️');
+            });
+
+            $('btn-preview-sender').addEventListener('click', () => {
+                const payload = collectPayload();
+                if (!payload) return;
+                ensureAudioContext();
+                openReceiverView(payload, true);
+            });
+
+            const goBackToStudio = () => {
+                clearInterval(state.countdownTimer);
+                stopMelody();
+                window.history.replaceState(null, '', window.location.pathname);
+                $('view-receiver').classList.add('hidden');
+                $('view-creator').classList.remove('hidden');
+                $('btn-back-creator').classList.add('hidden');
+                switchTheme(state.theme);
+            };
+
+            $('btn-back-creator').addEventListener('click', goBackToStudio);
+            $('btn-footer-create-own').addEventListener('click', goBackToStudio);
+            $('brand-logo').addEventListener('click', () => {
+                if ($('view-receiver').classList.contains('hidden') || state.isPreviewMode || !$('stage-unlocked').classList.contains('hidden')) {
+                    goBackToStudio();
+                }
+            });
+
+            $('btn-toggle-music').addEventListener('click', () => {
+                if (state.isPlayingMusic) {
+                    stopMelody();
+                    showToast('Melody paused', '⏸️');
+                } else {
+                    if (state.isMuted) {
+                        state.isMuted = false;
+                    }
+                    const activeTheme = (state.activeData && state.activeData.c) || state.theme;
+                    startMelody(activeTheme, true);
+                    showToast('Playing romantic melody', '🎶');
+                }
+            });
+
+            $('btn-toggle-mute').addEventListener('click', () => {
+                state.isMuted = !state.isMuted;
+                if (!state.isMuted) {
+                    ensureAudioContext();
+                    if (!state.isPlayingMusic) {
+                        const activeTheme = (state.activeData && state.activeData.c) || state.theme;
+                        startMelody(activeTheme, true);
+                    }
+                }
+                syncMusicButtons();
+                showToast(state.isMuted ? 'Sound muted' : 'Sound unmuted', state.isMuted ? '🔇' : '🔊');
+            });
+
+            $('btn-mic-listen').addEventListener('click', () => {
+                ensureAudioContext();
+                triggerMicUnlock();
+            });
+            $('wax-seal-trigger').addEventListener('click', () => {
+                ensureAudioContext();
+                triggerMicUnlock();
+            });
+
+            $('btn-manual-unlock').addEventListener('click', () => {
+                ensureAudioContext();
+                const val = $('input-manual-unlock').value;
+                if (matchSpokenPhrase(val, state.activeData._phrase)) {
+                    performGrandUnlock();
+                } else {
+                    showToast(`Must match exact phrase: "${state.activeData._phrase}"`, '🔒');
+                }
+            });
+
+            $('unlocked-ps-card').addEventListener('click', () => {
+                $('ps-closed-prompt').classList.add('hidden');
+                $('ps-opened-text').classList.remove('hidden');
+                launchCelebrationBurst(['✨', '💌', '❤️']);
+            });
+
+            const dodgeNoButton = () => {
+                const noBtn = $('btn-proposal-no');
+                const yesBtn = $('btn-proposal-yes');
+                const dx = (Math.random() - 0.5) * 180;
+                const dy = (Math.random() - 0.5) * 90;
+                noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+                state.yesScale = Math.min(1.55, state.yesScale + 0.12);
+                yesBtn.style.transform = `scale(${state.yesScale})`;
+            };
+            $('btn-proposal-no').addEventListener('mouseenter', dodgeNoButton);
+            $('btn-proposal-no').addEventListener('click', dodgeNoButton);
+
+            $('btn-proposal-yes').addEventListener('click', () => {
+                $('proposal-buttons-stage').classList.add('hidden');
+                $('proposal-accepted-box').classList.remove('hidden');
+                startMelody('proposal', false);
+                launchCelebrationBurst(['💍', '❤️', '🥂', '🎉', '✨']);
+            });
+
+            $('btn-blow-candle').addEventListener('click', () => {
+                $('bday-cake-emoji').textContent = '🍰✨';
+                $('bday-wish-heading').textContent = 'Wish Sent to the Stars! 🌟';
+                $('bday-wish-sub').textContent = 'May all your dreams come true this year!';
+                $('btn-blow-candle').classList.add('hidden');
+                startMelody('birthday', false);
+                launchCelebrationBurst(['🎂', '🎈', '🎊', '🎉', '✨']);
+            });
+
+            $('btn-send-hug').addEventListener('click', () => {
+                ensureAudioContext();
+                launchCelebrationBurst(['❤️', '💖', '😘', '🤗', '🌹']);
+                showToast('Million hugs & kisses sent!', '💞');
+            });
+
+            $('btn-close-lightbox').addEventListener('click', () => {
+                $('lightbox-modal').classList.add('hidden');
+            });
+            $('lightbox-modal').addEventListener('click', (e) => {
+                if (e.target === $('lightbox-modal')) {
+                    $('lightbox-modal').classList.add('hidden');
+                }
+            });
+
+            const hash = window.location.hash;
+            if (hash && (hash.startsWith('#letter=') || hash.startsWith('#surprise='))) {
+                try {
+                    const token = hash.replace(/^#(letter|surprise)=/, '');
+                    const decoded = decodePayload(token);
+                    if (decoded && decoded.s && decoded.r) {
+                        openReceiverView(decoded, false);
+                        return;
+                    }
+                } catch (e) {
+                    console.warn('Invalid link hash');
+                }
+            }
+
+            setAmbientParticles(['❤️', '🌹', '✨', '💖']);
+            updateLiveSummary();
+            syncMusicButtons();
+        });
+    })();
+    </script>
+</body>
+</html>
